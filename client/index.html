@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art's Corner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>🎨 Art's Corner</h1>
+            <div class="user-info">
+                <input type="text" id="username-input" placeholder="Enter your name" maxlength="20">
+                <input type="text" id="room-input" placeholder="Room ID (default: main)" value="main">
+                <button id="join-btn">Join Room</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="main-app" style="display: none;">
+        <header class="header">
+            <h1>🎨 Art's Corner</h1>
+            
+            <div class="users-panel">
+                <h3>Online:</h3>
+                <div id="users-list">
+                    </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="tool-panel">
+                    <h3>Tools</h3>
+                    <div class="tool-buttons">
+                        <button id="brush-btn" class="tool-btn active" data-tool="brush">🖌️ Brush</button>
+                        <button id="eraser-btn" class="tool-btn" data-tool="eraser">🧹 Eraser</button>
+                    </div>
+                    <div class="tool-buttons">
+                        <button id="rect-btn" class="tool-btn" data-tool="rectangle">⬜ Rectangle</button>
+                        <button id="circle-btn" class="tool-btn" data-tool="circle">⚪ Circle</button>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <h4>Color</h4>
+                        <input type="color" id="color-picker" value="#000000">
+                        <div class="color-presets">
+                            <div class="color-preset" data-color="#000000" style="background: #000000"></div>
+                            <div class="color-preset" data-color="#FF0000" style="background: #FF0000"></div>
+                            <div class="color-preset" data-color="#00FF00" style="background: #00FF00"></div>
+                            <div class="color-preset" data-color="#0000FF" style="background: #0000FF"></div>
+                            <div class="color-preset" data-color="#FFFF00" style="background: #FFFF00"></div>
+                            <div class="color-preset" data-color="#FF00FF" style="background: #FF00FF"></div>
+                            <div class="color-preset" data-color="#00FFFF" style="background: #00FFFF"></div>
+                            <div class="color-preset" data-color="#FFFFFF" style="background: #FFFFFF"></div>
+                        </div>
+                    </div>
+
+                    <div class="stroke-width-section">
+                        <h4>Stroke Width</h4>
+                        <input type="range" id="stroke-width" min="1" max="50" value="5">
+                        <span id="stroke-width-value">5</span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="undo-btn" class="action-btn">↶ Undo</button>
+                        <button id="redo-btn" class="action-btn">↷ Redo</button>
+                        <button id="clear-btn" class="action-btn danger">🗑️ Clear</button>
+                    </div>
+                </div>
+
+                </aside>
+
+            <div class="canvas-container">
+                <canvas id="drawing-canvas"></canvas>
+                <div id="cursors-overlay"></div>
+                <div class="canvas-info">
+                    <span id="connection-status" class="status-indicator">Connecting...</span>
+                    <span id="latency-display" class="status-indicator">Ping: - ms</span>
+                    <span id="fps-counter" class="status-indicator">FPS: 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
